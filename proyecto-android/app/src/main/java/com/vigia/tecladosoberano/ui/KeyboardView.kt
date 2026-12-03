@@ -180,6 +180,16 @@ class KeyboardView @JvmOverloads constructor(
                 break
             }
         }
+        // La barra espaciadora «sube» un poco sobre la fila de arriba: el pulgar suele tocar su borde superior,
+        // donde están b, n, v… (solo en el ancho de la barra, y no cuenta si se pulsa dentro de una tecla de otra fila lejana).
+        if (metrics.spaceReach > 0f) {
+            val esp = keyRects.firstOrNull { it.first.type == KeyType.SPACE }
+            if (esp != null) {
+                val r = esp.second
+                val alcance = r.height() * metrics.spaceReach
+                if (x >= r.left && x <= r.right && y < r.top && y >= r.top - alcance) return esp.first
+            }
+        }
         val d = directa ?: return null
         val probs = nextLetter
         val iman = metrics.magnet
