@@ -68,6 +68,18 @@ class Dictionary(context: Context) {
         return desde until fin
     }
 
+    /** Índice (0 = la más frecuente) de la palabra cuya forma normalizada es exactamente [norm], o -1. */
+    fun buscar(norm: String): Int {
+        var lo = 0
+        var hi = ordenNorms.size
+        while (lo < hi) {
+            val mid = (lo + hi) ushr 1
+            if (ordenNorms[mid] < norm) lo = mid + 1 else hi = mid
+        }
+        // Dentro de las iguales el orden es por índice: la primera es la más frecuente.
+        return if (lo < ordenNorms.size && ordenNorms[lo] == norm) orden[lo] else -1
+    }
+
     /** Índice de la palabra (0 = más frecuente) en la posición [pos] del orden alfabético. */
     fun indiceEn(pos: Int): Int = orden[pos]
 
