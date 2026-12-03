@@ -385,7 +385,7 @@ class SovereignIME : InputMethodService(), KeyboardView.Listener {
         val ic = currentInputConnection ?: return
         val antes = ic.getTextBeforeCursor(40, 0) ?: return
         val palabra = trailingLetters(antes)
-        if (palabra.length < 3 || noCorregir.contains(palabra)) return
+        if (palabra.length < 2 || noCorregir.contains(palabra)) return
         val corregida = predictor.autocorreccion(palabra) ?: return
         ic.beginBatchEdit()
         ic.deleteSurroundingText(palabra.length, 0)
@@ -420,7 +420,7 @@ class SovereignIME : InputMethodService(), KeyboardView.Listener {
         ic.commitText(s.insertar + " ", 1)
         ic.endBatchEdit()
         // Un atajo no se aprende como palabra.
-        if (s.mostrar == s.insertar) registrar(s.insertar, previa)
+        if (s.mostrar == s.insertar && !s.insertar.contains(' ')) registrar(s.insertar, previa)
         actions.updateAutoCaps()
         refreshKeyboard()
         refreshSuggestions()
