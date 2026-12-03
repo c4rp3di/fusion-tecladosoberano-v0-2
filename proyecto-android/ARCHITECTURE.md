@@ -151,3 +151,11 @@ Se considera contraseña si la variación es `TYPE_TEXT_VARIATION_PASSWORD`, `VI
 
 ## v0.9.2
 - `KbMetrics.spaceReach` (por defecto 10 %): la zona de la barra espaciadora sube sobre la fila de arriba (en el ancho de la barra), porque el pulgar suele tocar su borde superior y caía en b/n/v. Ajustable en el editor.
+
+## v0.9.3 — correcciones por cómo se teclea
+- `Errata.separar`: «holanmundo» -> «hola mundo» (n, b, v o m pulsadas en lugar del espacio; mitades de 2+ letras que sean palabras).
+- `Errata.candidatas`: tecla vecina (también en la 1.ª letra), letras cambiadas, letra que falta o de más; van primero en la barra y en la autocorrección.
+- `Dictionary.buscar(norm)`: búsqueda exacta binaria. Una sugerencia con espacio no se aprende como palabra.
+
+## v0.9.4
+- Palabras de 2 letras: tecla vecina hacia una de las 150 palabras más comunes («sk» -> «si»). Solo en la barra y en la autocorrección.
