@@ -148,3 +148,6 @@ Se considera contraseña si la variación es `TYPE_TEXT_VARIATION_PASSWORD`, `VI
 ## v0.9.1 — menos erratas aprendidas
 - `suggest/Errata`: detecta erratas de dedo (tecla vecina QWERTY, letras cambiadas, de más o de menos). Esas palabras piden 5 usos; el resto, `Prefs.learnAfter` (1–3, por defecto 2).
 - Pantalla de palabras aprendidas: botón «Marcar posibles erratas» para limpiar lo ya guardado.
+
+## v0.9.2
+- `KbMetrics.spaceReach` (por defecto 10 %): la zona de la barra espaciadora sube sobre la fila de arriba (en el ancho de la barra), porque el pulgar suele tocar su borde superior y caía en b/n/v. Ajustable en el editor.
