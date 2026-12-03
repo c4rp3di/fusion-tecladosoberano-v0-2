@@ -21,9 +21,11 @@ class KbMetrics(
     var padL: Float = 0f,
     var padT: Float = 0f,
     var padR: Float = 0f,
-    var padB: Float = 0f
+    var padB: Float = 0f,
+    /** Cuánto «sube» la zona de la barra espaciadora sobre la fila de arriba (fracción de la altura de la tecla). */
+    var spaceReach: Float = 0.1f
 ) {
-    fun copy(): KbMetrics = KbMetrics(height, rows.copyOf(), space, func, gapDp, text, magnet, onRelease, oneHand, padL, padT, padR, padB)
+    fun copy(): KbMetrics = KbMetrics(height, rows.copyOf(), space, func, gapDp, text, magnet, onRelease, oneHand, padL, padT, padR, padB, spaceReach)
 }
 
 class Prefs(context: Context) {
@@ -56,6 +58,7 @@ class Prefs(context: Context) {
         m.padT = sp.getFloat(mk(landscape, "padt"), 0f)
         m.padR = sp.getFloat(mk(landscape, "padr"), 0f)
         m.padB = sp.getFloat(mk(landscape, "padb"), 0f)
+        m.spaceReach = sp.getFloat(mk(landscape, "spacereach"), 0.1f)
         return m
     }
 
@@ -74,6 +77,7 @@ class Prefs(context: Context) {
         e.putFloat(mk(landscape, "padt"), m.padT)
         e.putFloat(mk(landscape, "padr"), m.padR)
         e.putFloat(mk(landscape, "padb"), m.padB)
+        e.putFloat(mk(landscape, "spacereach"), m.spaceReach)
         e.apply()
     }
 
