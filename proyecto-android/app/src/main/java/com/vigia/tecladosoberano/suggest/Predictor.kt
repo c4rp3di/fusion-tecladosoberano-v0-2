@@ -60,8 +60,14 @@ class Predictor(
         }
 
         // 3) Correcciones si la palabra no existe y quedan huecos
-        if (salida.size < max && prefijo.length >= 3 && !dictionary.contiene(prefijo) && store.uso(prefijo) == 0) {
-            for (w in corregir(p, max - salida.size)) anadir(salida, w, prefijo)
+        if (salida.size < max && prefijo.length >= 2 && !dictionary.contiene(prefijo) && store.uso(prefijo) == 0) {
+            // Primero lo más probable por cómo se teclea: palabras pegadas por n/b/v/m y teclas vecinas.
+            Errata.separar(dictionary, prefijo)?.let { anadir(salida, it, prefijo) }
+            for (w in Errata.candidatas(dictionary, prefijo)) {
+                if (salida.size >= max) break
+                anadir(salida, w, prefijo)
+            }
+            if (salida.size < max && prefijo.length >= 3) for (w in corregir(p, max - salida.size)) anadir(salida, w, prefijo)
         }
         return salida
     }
@@ -93,9 +99,15 @@ class Predictor(
      * las aprendidas, y hay una palabra a una sola letra de distancia (la más frecuente). Si no, null.
      */
     fun autocorreccion(palabra: String): String? {
-        if (palabra.length < 3 || palabra != palabra.lowercase()) return null
+        if (palabra.length < 2 || palabra != palabra.lowercase()) return null
         if (dictionary.contiene(palabra) || store.uso(palabra) > 0) return null
         val n = Dictionary.normalizar(palabra)
+        // 1) dos palabras pegadas, 2) errata de dedo típica, 3) cualquier palabra a una letra de distancia.
+        Errata.separar(dictionary, palabra)?.let { return it }
+        for (c in Errata.candidatas(dictionary, palabra)) {
+            if (!bloqueadas.bloqueada(c)) return c
+        }
+        if (palabra.length < 3) return null
         for (c in corregirDist(n, 1, 3)) {
             if (!bloqueadas.bloqueada(c)) return c
         }
