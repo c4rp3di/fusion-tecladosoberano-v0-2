@@ -86,6 +86,7 @@ class KeyboardEditorActivity : Activity() {
 
         panel.addView(titulo("Teclas especiales"))
         panel.addView(slider("Ancho de la barra espaciadora", 0.6f, 2.2f, m.space, { "%.0f %%".format(Locale.US, it * 100) }) { m.space = it })
+        panel.addView(slider("Zona extra de la barra espaciadora hacia arriba", 0f, 0.4f, m.spaceReach, { "%.0f %%".format(Locale.US, it * 100) }) { m.spaceReach = it })
         panel.addView(slider("Ancho de Shift, borrar e Intro", 0.7f, 1.8f, m.func, { "%.0f %%".format(Locale.US, it * 100) }) { m.func = it })
 
         panel.addView(titulo("Barra superior (sugerencias e iconos)"))
